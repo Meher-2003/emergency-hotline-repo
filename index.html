@@ -1,220 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emergrncy Hotline</title>
-    <!-- tailwind cdn -->
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" /> <!-- daisyui -->
+    <title>Emergency Hotline</title>
+    <!-- Tailwind CSS CDN -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- font awesome cdn -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
-
-<body class="bg-[#41ff6b1a] ">
-    <!-- nav -->
+<body class="bg-green-100">
+    <!-- Nav -->
     <nav class="flex flex-nowrap justify-between max-w-[1900px] mx-auto p-6 items-center bg-white">
         <div class="flex-shrink-0">
             <img src="./assets/Logo2.png" class="w-[100px] sm:w-[135px]" alt="logo">
         </div>
-
         <div>
             <div class="flex gap-2 md:gap-4 lg:gap-6 flex-nowrap">
-                <button class="btn btn-ghost rounded-[50px] bg-[#41ff6b1a] flex items-center gap-1 px-2 sm:px-3">
-                    0 <img class="w-[18px] sm:w-[30px]" src="./assets/heart.png" alt="">
+                <button class="btn btn-ghost rounded-[50px] bg-green-100 flex items-center gap-1 px-2 sm:px-3 heart-button">
+                    <span id="heart-count">0</span> <img class="w-[18px] sm:w-[30px]" src="./assets/heart.png" alt="heart">
                 </button>
-
-                <button class="btn btn-ghost rounded-[50px] bg-[#41ff6b1a] flex items-center gap-1 px-2 sm:px-3">
-                    100 <img class="w-[16px] sm:w-[24px]" src="./assets/coin.png" alt="">
+                <button class="btn btn-ghost rounded-[50px] bg-green-100 flex items-center gap-1 px-2 sm:px-3">
+                    <span id="coin-count">100</span> <img class="w-[16px] sm:w-[24px]" src="./assets/coin.png" alt="coin">
                 </button>
-
                 <button class="btn bg-[#00a63e] text-white rounded-[50px] px-2 sm:px-4">
-                    2 Copy
+                    <span id="copy-count">2</span> Copy
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- banner -->
+    <!-- Banner -->
     <div class="flex justify-center items-center text-center min-h-[200px] 
-            bg-gradient-to-r from-[#013223] via-[#006747] to-[#013223] 
-            p-6 text-white">
+                bg-gradient-to-r from-[#013223] via-[#006747] to-[#013223] 
+                p-6 text-white">
         <div class="flex flex-col items-center">
             <img src="./assets/logo-dark.png" alt="logo" class="w-[60px] sm:w-[92px] mb-4">
             <h1 class="text-2xl sm:text-4xl font-bold mb-2">Emergency Service Directory</h1>
             <p class="text-center text-sm sm:text-xl max-w-full sm:whitespace-nowrap">
-                Government Emergency Services at Your Fingertip – A Project by Government of the People’s Republic of
-                Bangladesh
+                Government Emergency Services at Your Fingertip – A Project by Government of the People’s Republic of Bangladesh
             </p>
         </div>
     </div>
 
-    <!-- card -->
-    <div class="mt-[50px]">
+    <!-- Cards -->
+    <div class="mt-[50px] mb-[5px] ">
         <div class="max-w-[1540px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
-            <!-- card-1 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl ">
+            <!-- Card-1 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">National Emergency Number</h1>
                 <p>National Emergency</p>
                 <h1 class="text-2xl font-bold mt-7">999</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">All </button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">All</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-2 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-2 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/police.png" alt="" class="w-[50px] bg-[#dfefff] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/police.png" alt="police icon" class="w-[50px] bg-[#dfefff] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Police Helpline Number</h1>
                 <p>Police</p>
                 <h1 class="text-2xl font-bold mt-7">999</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Police</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Police</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-3 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-3 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/fire-service.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/fire-service.png" alt="fire service icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Fire Service Number</h1>
                 <p>Fire Service</p>
                 <h1 class="text-2xl font-bold mt-7">999</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Fire</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Fire</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- history -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl 
-            lg:row-span-3 lg:col-start-4 lg:h-auto lg:order-none order-last">
-                <div class="flex justify-between items-start gap-2 h-full">
+           <!-- History -->
+            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl lg:row-span-3 lg:col-start-4 lg:h-auto lg:order-none order-last">
+                <div class="flex justify-between items-start gap-2">
                     <div class="flex items-center gap-2">
                         <i class="fa-regular fa-clock"></i>
                         <p>Call History</p>
                     </div>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white">Clear</button>
+                    <button class="btn btn-active w-1/2 !bg-[#00a63e] !text-white clear-history-button">Clear</button>
                 </div>
+                <div id="history-list" class="mt-10 flex flex-col gap-2"></div>
             </div>
-
-            <!-- card-4 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-4 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/ambulance.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/ambulance.png" alt="ambulance icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Ambulance Service</h1>
                 <p>Ambulance</p>
                 <h1 class="text-2xl font-bold mt-7">1994-999999</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Health</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Health</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-5 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-5 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Women & Child Helpline</h1>
                 <p>Women & Child Helpline</p>
                 <h1 class="text-2xl font-bold mt-7">109</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Help</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Help</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-6 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-6 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Anti-Corruption Helpline</h1>
                 <p>Anti-Corruption</p>
                 <h1 class="text-2xl font-bold mt-7">106</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Govt.</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Govt.</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-7 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-7 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Electricity Helpline</h1>
                 <p>Electricity Outage</p>
                 <h1 class="text-2xl font-bold mt-7">16216</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Health</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Health</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-8 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-8 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
                 <h1 class="text-xl font-bold">Brac Helpline</h1>
                 <p>Brac</p>
                 <h1 class="text-2xl font-bold mt-7">16445</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">NGO</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">NGO</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-            <!-- card-9 -->
-            <div class="bg-white w-[350px] h-[360px] p-8 rounded-2xl">
+            <!-- Card-9 -->
+            <div class="bg-white w-full max-w-[350px] h-[360px] p-8 rounded-2xl">
                 <div class="flex justify-between mb-[5px]">
-                    <img src="./assets/emergency.png" alt="" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
-                    <button><i class="fa-regular fa-heart"></i></button>
+                    <img src="./assets/emergency.png" alt="emergency icon" class="w-[50px] bg-[#ffe3e2] p-2 rounded-xl">
+                    <button aria-label="Add to favorites" class="heart-button"><i class="fa-regular fa-heart"></i></button>
                 </div>
-                <h1 class="text-xl font-bold">Bangladesh Railway Helpline </h1>
+                <h1 class="text-xl font-bold">Bangladesh Railway Helpline</h1>
                 <p>Bangladesh Railway</p>
                 <h1 class="text-2xl font-bold mt-7">163</h1>
-                <button class="bg-[#f2f2f2] p-2 rounded-2xl mb-5">Travel</button>
+                <span class="bg-[#f2f2f2] p-2 rounded-2xl mb-5 inline-block">Travel</span>
                 <div class="flex gap-2">
-                    <button class="btn btn-active w-1/2"><i class="fa-regular fa-copy"></i>Copy</button>
-                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white"><i
-                            class="fa-solid fa-phone"></i>Call</button>
+                    <button class="btn btn-active w-1/2 copy-button" aria-label="Copy number"><i class="fa-regular fa-copy"></i>Copy</button>
+                    <button class="btn btn-active w-1/2 bg-[#00a63e] text-white call-button" aria-label="Call service"><i class="fa-solid fa-phone"></i>Call</button>
                 </div>
             </div>
-
         </div>
-
     </div>
-</body>
 
+    <script src="./script.js"></script>
+</body>
 </html>
